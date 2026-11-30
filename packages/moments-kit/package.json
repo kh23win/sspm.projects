@@ -1,0 +1,35 @@
+{
+  "name": "moments-kit",
+  "version": "1.0.0",
+  "description": "Framework-agnostic, zero-dependency micro-interactions (ripple, sliding pill, toast, count-up, skeleton, rise-in, theme reveal). Inspired by the open-source UI Moments gallery.",
+  "type": "module",
+  "main": "moments-kit.js",
+  "module": "moments-kit.js",
+  "exports": {
+    ".": "./moments-kit.js",
+    "./css": "./moments-kit.css",
+    "./moments-kit.css": "./moments-kit.css",
+    "./moments-kit.js": "./moments-kit.js"
+  },
+  "files": [
+    "moments-kit.js",
+    "moments-kit.css",
+    "README.md"
+  ],
+  "sideEffects": [
+    "moments-kit.js",
+    "*.css"
+  ],
+  "keywords": [
+    "micro-interactions",
+    "animation",
+    "ripple",
+    "toast",
+    "skeleton",
+    "ui",
+    "motion",
+    "vanilla",
+    "framework-agnostic"
+  ],
+  "license": "MIT"
+}
