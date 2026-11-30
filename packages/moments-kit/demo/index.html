@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moments Kit — demo</title>
+<link rel="stylesheet" href="../moments-kit.css">
+<style>
+  :root { --mk-accent: #6b4df0; color-scheme: light dark; }
+  html.dark { background: #15151a; color: #eee; }
+  body { font: 15px/1.5 system-ui, sans-serif; margin: 0; padding: 24px; max-width: 760px; margin-inline: auto; background: #f6f6f8; color: #1a1a1a; transition: none; }
+  html.dark body { background: #15151a; color: #eee; }
+  h1 { font-size: 20px; } h2 { font-size: 14px; text-transform: uppercase; letter-spacing: .05em; opacity: .6; margin-top: 28px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; height: 38px; padding: 0 16px; border-radius: 8px; border: 1px solid #ccc; background: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+  html.dark .btn { background: #26262e; border-color: #3a3a44; color: #eee; }
+  .btn.primary { background: var(--mk-accent); border-color: var(--mk-accent); color: #fff; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .card { padding: 16px; border-radius: 10px; background: #fff; border: 1px solid #e5e5ea; }
+  html.dark .card { background: #1f1f27; border-color: #30303a; }
+  .card .lbl { font-size: 12px; opacity: .6; } .card .val { font-size: 26px; font-weight: 700; margin-top: 4px; }
+  nav.tabs { display: inline-flex; gap: 4px; padding: 5px; border-radius: 999px; background: #fff; border: 1px solid #e5e5ea; }
+  html.dark nav.tabs { background: #1f1f27; border-color: #30303a; }
+  nav.tabs button { border: 0; background: none; font: inherit; font-weight: 600; padding: 7px 16px; border-radius: 999px; cursor: pointer; color: inherit; }
+  nav.tabs button.on { color: var(--mk-accent); }
+  .bell { position: relative; display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; border: 1px solid #ccc; background: #fff; cursor: pointer; }
+  html.dark .bell { background: #26262e; border-color: #3a3a44; }
+  .bell .count { position: absolute; top: -6px; inset-inline-end: -6px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: var(--mk-bad, #e0463e); color: #fff; font-size: 11px; font-weight: 700; display: grid; place-items: center; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  #slot { margin-top: 10px; }
+</style>
+</head>
+<body>
+<h1>Moments Kit — demo</h1>
+<p>Open-source micro-interactions, framework-agnostic. Try the buttons.</p>
+
+<h2>1 · Press + ripple</h2>
+<div class="row">
+  <button class="btn primary" data-mk="press">Click me</button>
+  <button class="btn" data-mk="press">And me</button>
+</div>
+
+<h2>2 · Sliding pill</h2>
+<nav class="tabs" data-mk="pill">
+  <button class="on">Home</button><button>Projects</button><button>Tasks</button><button>More</button>
+</nav>
+
+<h2>3 · Count-up KPIs (rise-in)</h2>
+<div class="cards" data-mk="rise">
+  <div class="card"><div class="lbl">Revenue</div><div class="val" data-mk="count">1,284</div></div>
+  <div class="card"><div class="lbl">Projects</div><div class="val" data-mk="count">37</div></div>
+  <div class="card"><div class="lbl">Clients</div><div class="val" data-mk="count">512</div></div>
+  <div class="card"><div class="lbl">Tasks</div><div class="val" data-mk="count">96</div></div>
+</div>
+
+<h2>4 · Toast</h2>
+<div class="row">
+  <button class="btn" data-mk="press" id="ok">Success toast</button>
+  <button class="btn" data-mk="press" id="bad">Error toast</button>
+</div>
+
+<h2>5 · Badge pop &nbsp; 6 · Skeleton &nbsp; 7 · Theme reveal</h2>
+<div class="row">
+  <div class="bell"><span>🔔</span><span class="count" data-mk="badge" id="badge">3</span></div>
+  <button class="btn" data-mk="press" id="skel">Show skeleton</button>
+  <button class="btn" data-mk="press" id="theme">Toggle dark</button>
+</div>
+<div id="slot"></div>
+
+<script type="module">
+import { toast, skeleton, themeReveal } from '../moments-kit.js';
+ok.onclick  = () => toast('Saved successfully');
+bad.onclick = () => toast('Something went wrong', 'bad');
+let n = 3; badge.onclick = () => badge.textContent = String(++n);
+skel.onclick = () => { slot.innerHTML = skeleton('Loading'); setTimeout(() => slot.innerHTML = '<div class="card">Loaded ✓</div>', 1800); };
+theme.onclick = () => themeReveal(() => document.documentElement.classList.toggle('dark'));
+</script>
+</body>
+</html>

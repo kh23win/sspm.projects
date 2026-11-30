@@ -14,3 +14,9 @@ Consultant
   (تموّج عند اللمس، مؤشر منزلق في شريط التبويب، إشعارات بأيقونة وشريط مدة، نبضة لعدّاد التنبيهات،
   هيكل تحميل متلألئ، ظهور تدريجي للبطاقات، عدّ تصاعدي للأرقام، انتقال دائري للوضع الليلي). تحترم إعداد "تقليل الحركة".
 - البناء: `KS_PASS=... app/build-apk.sh <base.apk> <keystore.jks> <out.apk>`
+
+## حزمة الحركات العامة (packages/moments-kit/)
+
+حزمة مستقلة قابلة لإعادة الاستخدام في أي موقع أو تطبيق (ليست خاصة بـ SSPM):
+`moments-kit.css` + `moments-kit.js` تُفعَّل عبر سمات `data-mk`. انظر `packages/moments-kit/README.md`
+وصفحة التجربة `packages/moments-kit/demo/index.html`.

@@ -1,0 +1,132 @@
+/* =====================================================================
+   Moments Kit — framework-agnostic micro-interactions
+   Inspired by the open-source UI Moments gallery
+   (github.com/guanmo-ai/ui-moments, MIT). Rewritten, no code copied.
+
+   Drop-in: <link rel="stylesheet" href="moments-kit.css">
+            <script type="module" src="moments-kit.js"></script>
+
+   Theming via CSS variables (override on :root):
+     --mk-accent   accent colour (pill, ripple tint fallback)  default #2b6fb0
+     --mk-ok       success colour (toast)                      default #1f9d55
+     --mk-bad      error colour (toast)                        default #e0463e
+     --mk-radius   corner radius used by skeleton/toast        default 8px
+     --mk-spring / --mk-ease   easing curves
+
+   Opt-in with attributes (no framework classes required):
+     data-mk="press"        press-scale + ripple on click
+     data-mk="count"        count-up the number inside this element
+     data-mk="rise"         stagger children into view
+     data-mk="pill"         sliding pill follows [aria-current] / .is-active
+     data-mk="badge"        pop when this element's number changes
+   The JS also exports toast(), skeleton() and themeReveal() helpers.
+   All motion is disabled under prefers-reduced-motion.
+   ===================================================================== */
+:root {
+  --mk-accent: #2b6fb0;
+  --mk-ok: #1f9d55;
+  --mk-bad: #e0463e;
+  --mk-radius: 8px;
+  --mk-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --mk-ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* ---- 1. Press feedback + ripple ---- */
+[data-mk~="press"] {
+  transition: transform .18s var(--mk-spring);
+  -webkit-tap-highlight-color: transparent;
+  position: relative;
+}
+[data-mk~="press"]:active { transform: scale(.95); }
+.mk-ripple-host { overflow: hidden; }
+.mk-ripple {
+  position: absolute; border-radius: 50%; pointer-events: none;
+  background: currentColor; opacity: .2; transform: scale(0);
+  animation: mk-ripple .55s var(--mk-ease) forwards;
+}
+@keyframes mk-ripple { to { transform: scale(1); opacity: 0; } }
+
+/* ---- 2. Sliding pill ---- */
+[data-mk~="pill"] { position: relative; isolation: isolate; }
+.mk-pill {
+  position: absolute; z-index: -1; border-radius: 999px;
+  background: color-mix(in srgb, var(--mk-accent) 15%, transparent);
+  transition: transform .42s var(--mk-spring), width .42s var(--mk-spring),
+              height .42s var(--mk-spring), opacity .2s;
+  opacity: 0;
+}
+.mk-pill.mk-show { opacity: 1; }
+
+/* ---- 3. Toast ---- */
+.mk-toasts {
+  position: fixed; z-index: 9999; bottom: 18px; inset-inline-end: 18px;
+  display: flex; flex-direction: column; gap: 8px; pointer-events: none;
+}
+.mk-toast {
+  position: relative; overflow: hidden; pointer-events: auto;
+  display: flex; align-items: center; gap: 10px;
+  max-width: min(380px, 90vw); padding: 11px 14px 13px;
+  border-radius: var(--mk-radius); color: #fff; font-weight: 500;
+  background: #23272e; box-shadow: 0 12px 32px -12px rgba(0,0,0,.45);
+  border-inline-start: 4px solid var(--mk-ok);
+  animation: mk-toast-in .5s var(--mk-spring) backwards;
+}
+.mk-toast.mk-bad { border-inline-start-color: var(--mk-bad); }
+.mk-toast::before {
+  content: "✓"; flex: none; width: 20px; height: 20px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 12px; font-weight: 800;
+  background: var(--mk-ok); color: #fff;
+  animation: mk-pop .45s .12s var(--mk-spring) both;
+}
+.mk-toast.mk-bad::before { content: "!"; background: var(--mk-bad); }
+.mk-toast::after {
+  content: ""; position: absolute; inset-inline: 0; bottom: 0; height: 3px;
+  background: var(--mk-ok); transform-origin: right;
+  animation: mk-life var(--mk-life, 2.8s) linear forwards;
+}
+[dir="ltr"] .mk-toast::after { transform-origin: left; }
+.mk-toast.mk-bad::after { background: var(--mk-bad); }
+.mk-toast.mk-out { opacity: 0; transition: opacity .3s; }
+@keyframes mk-toast-in { from { opacity: 0; transform: translateY(24px) scale(.92); } to { opacity: 1; transform: none; } }
+@keyframes mk-life { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+@keyframes mk-pop { from { transform: scale(0); } to { transform: scale(1); } }
+
+/* ---- 4. Badge pop ---- */
+.mk-bump { animation: mk-badge .5s var(--mk-spring); }
+@keyframes mk-badge { 0% { transform: scale(.4); } 55% { transform: scale(1.3); } 100% { transform: scale(1); } }
+
+/* ---- 5. Skeleton ---- */
+.mk-skel { display: grid; gap: 14px; padding: 4px 0; }
+.mk-skel .mk-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.mk-skel i {
+  display: block; border-radius: var(--mk-radius);
+  background: linear-gradient(90deg, rgba(128,128,128,.12) 25%, rgba(128,128,128,.22) 50%, rgba(128,128,128,.12) 75%);
+  background-size: 300% 100%; animation: mk-shimmer 1.3s ease-in-out infinite;
+}
+[dir="rtl"] .mk-skel i { animation-direction: reverse; }
+.mk-skel .mk-h { height: 14px; width: 30%; }
+.mk-skel .mk-t { height: 24px; width: 55%; }
+.mk-skel .mk-c { height: 92px; }
+.mk-skel .mk-w { height: 180px; }
+.mk-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+@keyframes mk-shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+/* ---- 6. Rise-in ---- */
+.mk-rise { animation: mk-rise .45s var(--mk-ease) both; animation-delay: calc(var(--mk-i, 0) * 40ms); }
+@keyframes mk-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* ---- 7. Theme reveal (View Transitions) ---- */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: mk-reveal .55s var(--mk-ease); }
+@keyframes mk-reveal {
+  from { clip-path: circle(0 at var(--mk-x, 50%) var(--mk-y, 0)); }
+  to   { clip-path: circle(var(--mk-r, 150vmax) at var(--mk-x, 50%) var(--mk-y, 0)); }
+}
+
+/* ---- Reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  [data-mk~="press"], .mk-pill { transition: none; }
+  [data-mk~="press"]:active { transform: none; }
+  .mk-ripple, .mk-toast, .mk-toast::before, .mk-toast::after,
+  .mk-bump, .mk-skel i, .mk-rise, ::view-transition-new(root) { animation: none !important; }
+}
