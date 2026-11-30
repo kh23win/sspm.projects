@@ -1,0 +1,185 @@
+/* ============================================
+   SSPM_projects — نظام الألوان (v9)
+   3 هويات لونية يختارها الزائر (ember الافتراضية / azure / graphite)،
+   كل وحدة منها بوضعين فاتح وداكن — بدون أي وميض عند التحميل.
+   يُضبط عبر: html[data-palette="ember|azure|graphite"] + html.dark
+   ============================================ */
+
+:root {
+  --font-display: "Cairo", "Tajawal", sans-serif;
+  --font-body: "Tajawal", "Cairo", sans-serif;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+}
+
+/* ============ Ember — البرتقالي الحاد + أسود هندسي (الهوية الأصلية للشعار) ============ */
+html[data-palette="ember"] {
+  --background: 0 0% 100%;
+  --foreground: 0 0% 6%;
+  --card: 0 0% 100%;
+  --secondary: 40 9% 94%;
+  --muted: 40 9% 94%;
+  --muted-foreground: 0 0% 34%;
+
+  --brand: 25 87% 53%;
+  --brand-dark: 22 82% 43%;
+  --brand-rgb: 240, 120, 32;
+  --brand-2: 25 87% 53%;
+  --ring: 25 90% 55%;
+  --border-soft: 0 0% 0%;
+
+  --ink: 0 0% 6%;
+  --ink-rgb: 15, 15, 15;
+
+  --glass-from: rgba(255,255,255,.78);
+  --glass-to: rgba(255,255,255,.52);
+  --glass-border: rgba(0,0,0,.08);
+  --glass-shadow: 0 8px 32px -14px rgba(0,0,0,.14);
+  --glass-pop-from: rgba(255,255,255,.97);
+  --glass-pop-to: rgba(255,255,255,.93);
+  --shadow-1: 0 1px 2px rgba(0,0,0,.08);
+  --shadow-2: 0 22px 46px -20px rgba(0,0,0,.22);
+}
+html[data-palette="ember"].dark {
+  --background: 0 0% 7%;
+  --foreground: 0 0% 97%;
+  --card: 0 0% 10%;
+  --secondary: 0 0% 13%;
+  --muted: 0 0% 13%;
+  --muted-foreground: 0 0% 74%;
+
+  --brand: 25 92% 58%;
+  --brand-dark: 23 85% 50%;
+  --brand-rgb: 247, 141, 64;
+  --brand-2: 25 92% 58%;
+  --ring: 25 92% 60%;
+  --border-soft: 0 0% 100%;
+
+  --ink: 0 0% 96%;
+  --ink-rgb: 240, 240, 240;
+
+  --glass-from: rgba(24,24,26,.74);
+  --glass-to: rgba(24,24,26,.5);
+  --glass-border: rgba(255,255,255,.1);
+  --glass-shadow: 0 8px 32px -14px rgba(0,0,0,.55);
+  --glass-pop-from: rgba(24,24,26,.97);
+  --glass-pop-to: rgba(24,24,26,.93);
+  --shadow-1: 0 1px 2px rgba(0,0,0,.32);
+  --shadow-2: 0 22px 46px -20px rgba(0,0,0,.65);
+}
+
+/* ============ Azure — أزرق مخطّطات هندسية (Blueprint) بنفس الانضباط الهندسي ============ */
+html[data-palette="azure"] {
+  --background: 210 40% 99%;
+  --foreground: 215 45% 9%;
+  --card: 0 0% 100%;
+  --secondary: 212 32% 94%;
+  --muted: 212 32% 94%;
+  --muted-foreground: 215 16% 38%;
+
+  --brand: 206 88% 46%;
+  --brand-dark: 208 85% 36%;
+  --brand-rgb: 21, 122, 204;
+  --brand-2: 190 80% 42%;
+  --ring: 206 90% 52%;
+  --border-soft: 215 45% 9%;
+
+  --ink: 215 45% 9%;
+  --ink-rgb: 15, 22, 33;
+
+  --glass-from: rgba(255,255,255,.8);
+  --glass-to: rgba(255,255,255,.54);
+  --glass-border: rgba(15,35,60,.09);
+  --glass-shadow: 0 8px 32px -14px rgba(10,30,60,.16);
+  --glass-pop-from: rgba(255,255,255,.97);
+  --glass-pop-to: rgba(255,255,255,.93);
+  --shadow-1: 0 1px 2px rgba(10,30,60,.08);
+  --shadow-2: 0 22px 46px -20px rgba(10,30,60,.26);
+}
+html[data-palette="azure"].dark {
+  --background: 216 42% 7%;
+  --foreground: 210 30% 96%;
+  --card: 215 38% 10%;
+  --secondary: 215 32% 14%;
+  --muted: 215 32% 14%;
+  --muted-foreground: 213 18% 72%;
+
+  --brand: 205 92% 58%;
+  --brand-dark: 206 85% 48%;
+  --brand-rgb: 56, 160, 240;
+  --brand-2: 190 85% 50%;
+  --ring: 205 92% 62%;
+  --border-soft: 210 30% 96%;
+
+  --ink: 210 30% 96%;
+  --ink-rgb: 232, 240, 248;
+
+  --glass-from: rgba(18,26,38,.76);
+  --glass-to: rgba(18,26,38,.52);
+  --glass-border: rgba(255,255,255,.1);
+  --glass-shadow: 0 8px 32px -14px rgba(0,0,0,.55);
+  --glass-pop-from: rgba(18,26,38,.97);
+  --glass-pop-to: rgba(18,26,38,.93);
+  --shadow-1: 0 1px 2px rgba(0,0,0,.32);
+  --shadow-2: 0 22px 46px -20px rgba(0,0,0,.65);
+}
+
+/* ============ Graphite — رمادي/أسود تنفيذي فخم بلمسة نحاسية دافئة ============ */
+html[data-palette="graphite"] {
+  --background: 30 14% 98%;
+  --foreground: 20 10% 10%;
+  --card: 0 0% 100%;
+  --secondary: 30 10% 93%;
+  --muted: 30 10% 93%;
+  --muted-foreground: 20 6% 36%;
+
+  --brand: 28 46% 40%;
+  --brand-dark: 28 50% 30%;
+  --brand-rgb: 150, 105, 70;
+  --brand-2: 28 46% 40%;
+  --ring: 28 50% 46%;
+  --border-soft: 20 10% 10%;
+
+  --ink: 20 10% 10%;
+  --ink-rgb: 22, 20, 18;
+
+  --glass-from: rgba(255,255,255,.8);
+  --glass-to: rgba(255,255,255,.54);
+  --glass-border: rgba(30,20,10,.08);
+  --glass-shadow: 0 8px 32px -14px rgba(20,14,8,.16);
+  --glass-pop-from: rgba(255,255,255,.97);
+  --glass-pop-to: rgba(255,255,255,.93);
+  --shadow-1: 0 1px 2px rgba(20,14,8,.08);
+  --shadow-2: 0 22px 46px -20px rgba(20,14,8,.24);
+}
+html[data-palette="graphite"].dark {
+  --background: 20 8% 8%;
+  --foreground: 30 12% 96%;
+  --card: 20 8% 11%;
+  --secondary: 20 7% 15%;
+  --muted: 20 7% 15%;
+  --muted-foreground: 25 8% 70%;
+
+  --brand: 30 55% 54%;
+  --brand-dark: 28 55% 42%;
+  --brand-rgb: 199, 145, 92;
+  --brand-2: 30 55% 54%;
+  --ring: 30 55% 58%;
+  --border-soft: 30 12% 96%;
+
+  --ink: 30 12% 96%;
+  --ink-rgb: 242, 236, 230;
+
+  --glass-from: rgba(22,20,18,.76);
+  --glass-to: rgba(22,20,18,.52);
+  --glass-border: rgba(255,255,255,.1);
+  --glass-shadow: 0 8px 32px -14px rgba(0,0,0,.55);
+  --glass-pop-from: rgba(22,20,18,.97);
+  --glass-pop-to: rgba(22,20,18,.93);
+  --shadow-1: 0 1px 2px rgba(0,0,0,.32);
+  --shadow-2: 0 22px 46px -20px rgba(0,0,0,.65);
+}
+
+/* شبكة أمان قبل ضبط JS لـ data-palette (السكربت في <head> يضبطها فورًا قبل أول Paint) */
+:root:not([data-palette]) { --background:0 0% 100%; --foreground:0 0% 6%; --brand:25 87% 53%; }
