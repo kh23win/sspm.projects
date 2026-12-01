@@ -14,7 +14,8 @@
   "files": [
     "moments-kit.js",
     "moments-kit.css",
-    "README.md"
+    "README.md",
+    "PROMPT.md"
   ],
   "sideEffects": [
     "moments-kit.js",
